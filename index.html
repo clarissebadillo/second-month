@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <!--
+      Hi babi koooo! 😭
+
+      Hindi pa talaga ito yung easter egg...
+      try mo pa maghanap somewhere else hehe
+
+      small hint:
+      maybe the developer left something in the JS console 👀
+
+      mwah 😘
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret file for my baby</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="terminal" aria-label="Terminal love message">
+        <div class="bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green-dot"></span>
+          <span class="title">a_little_something_for_you.zip</span>
+        </div>
+
+        <div class="gate" id="gate">
+          <div class="card" id="loginCard">
+            <h1>secret message for my babi 🔐</h1>
+            <p>access restricted to my favorite person only</p>
+
+            <div class="input-row">
+              <input
+                id="passwordInput"
+                type="password"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="enter password"
+              />
+              <button id="unlockButton" type="button">Unlock</button>
+            </div>
+
+            <div class="error" id="error"></div>
+          </div>
+        </div>
+
+        <div class="dog-game hidden" id="dogGame">
+          <div class="card wide">
+            <h1>tiny mission unlocked 🐶</h1>
+            <p>toffee escaped with the secret message</p>
+            <p>tap him 3 times to open it pooooo</p>
+            <div class="hearts" id="hearts">♡ ♡ ♡</div>
+
+            <div class="game-area" id="gameArea">
+              <div
+                class="dog"
+                id="dog"
+                role="button"
+                aria-label="catch toffee"
+                tabindex="0"
+              >
+                <img src="images/toffee-sad.PNG" alt="Toffee" id="dogImg" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen hidden" id="screen">
+          <div class="line muted">press Start ↵</div>
+        </div>
+      </section>
+
+      <div class="controls hidden" id="controls">
+        <button id="start" type="button">Start</button>
+        <button id="next" type="button" disabled>Enter ↵</button>
+        <button id="restart" type="button" class="secondary">Restart</button>
+      </div>
+
+      <div class="hint" id="hint">Password hint: before "us" existed</div>
+
+      <div
+        class="modal-overlay hidden"
+        id="hintModal"
+        aria-modal="true"
+        role="dialog"
+      >
+        <div class="modal-card">
+          <h2>mali parin po!</h2>
+          <h2>need na ba another clue?</h2>
+          <p>if you want a little password hint, choose one below.</p>
+          <div class="modal-actions">
+            <button id="hintYes" type="button">give hint</button>
+            <button id="hintNo" type="button" class="secondary">not yet</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="modal-overlay hidden"
+        id="captchaModal"
+        aria-modal="true"
+        role="dialog"
+      >
+        <div class="modal-card captcha-card">
+          <h2>security check</h2>
+          <p>ops! security check muna po!</p>
+          <p>find our cat in a sea of images to continue the message.</p>
+          <div class="captcha-grid" id="captchaGrid">
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat1.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat2.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="true" type="button">
+              <img src="images/cat-real.jpg" alt="special cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat3.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat4.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat5.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat6.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat7.jpg" alt="cat" />
+            </button>
+            <button class="captcha-cell" data-correct="false" type="button">
+              <img src="images/cat8.jpg" alt="cat" />
+            </button>
+          </div>
+          <div class="captcha-status" id="captchaStatus">
+            tap the special cat
+          </div>
+        </div>
+      </div>
+
+      <!-- First Met Date Quiz -->
+      <div
+        class="modal-overlay hidden"
+        id="dateModal"
+        aria-modal="true"
+        role="dialog"
+      >
+        <div class="modal-card captcha-card">
+          <h2>do you remember?</h2>
+          <p>
+            security check ulit po! <br />
+            guess when this photos were taken
+          </p>
+          <div class="date-photos">
+            <img
+              src="images/shot1.jpg"
+              alt="first met photo 1"
+              class="date-photo"
+            />
+            <img
+              src="images/shot2.jpg"
+              alt="first met photo 2"
+              class="date-photo"
+            />
+          </div>
+
+          <div class="date-options" id="dateOptions"></div>
+
+          <div class="captcha-status" id="dateStatus">
+            tap the correct date pooo
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloud Bonus Modal -->
+      <div
+        class="modal-overlay hidden"
+        id="cloudModal"
+        aria-modal="true"
+        role="dialog"
+      >
+        <div class="modal-card captcha-card">
+          <h2>you remembered the day we first met 🥹</h2>
+          <p>
+            here's some of cloud's photos during our first meeting as a reward
+            🐶💕
+          </p>
+
+          <div class="bonus-photos">
+            <img
+              src="images/cloud1.jpg"
+              alt="cloud 1"
+              class="modal-bonus-photo"
+            />
+            <img
+              src="images/cloud2.jpg"
+              alt="cloud 2"
+              class="modal-bonus-photo"
+            />
+          </div>
+
+          <p class="captcha-status">cloud says congrats! 🐶💕</p>
+
+          <div class="modal-actions">
+            <button id="cloudContinue" type="button">Continue</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
